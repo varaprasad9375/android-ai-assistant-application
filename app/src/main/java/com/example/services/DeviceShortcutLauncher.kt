@@ -2,9 +2,9 @@ package com.example.services
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.provider.AlarmClock
 import android.provider.Settings
+import androidx.core.net.toUri
 
 enum class DeviceShortcutType(
     val id: String,
@@ -25,7 +25,7 @@ object DeviceShortcutLauncher {
 
     fun launchShortcut(context: Context, shortcut: DeviceShortcutType): Result<String> {
         val intent = when (shortcut) {
-            DeviceShortcutType.BROWSER -> Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com"))
+            DeviceShortcutType.BROWSER -> Intent(Intent.ACTION_VIEW, "https://www.google.com".toUri())
             DeviceShortcutType.ALARMS -> Intent(AlarmClock.ACTION_SHOW_ALARMS)
             DeviceShortcutType.CALENDAR -> Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALENDAR)
             DeviceShortcutType.CALCULATOR -> Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALCULATOR)
@@ -50,7 +50,7 @@ object DeviceShortcutLauncher {
             return Result.failure(IllegalArgumentException("Only HTTP/HTTPS links can be opened."))
         }
         return runCatching {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(cleanUrl)).apply {
+            val intent = Intent(Intent.ACTION_VIEW, cleanUrl.toUri()).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(intent)

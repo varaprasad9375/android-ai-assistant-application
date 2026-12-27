@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import androidx.core.content.edit
 import java.nio.charset.StandardCharsets
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -52,11 +53,11 @@ class SecurityManager(context: Context) {
         val encodedIv = Base64.encodeToString(iv, Base64.NO_WRAP)
         val encodedCiphertext = Base64.encodeToString(ciphertext, Base64.NO_WRAP)
 
-        vaultPrefs.edit()
-            .putString(ivKey(provider), encodedIv)
-            .putString(dataKey(provider), encodedCiphertext)
-            .putString(maskKey(provider), maskApiKey(trimmed))
-            .apply()
+        vaultPrefs.edit {
+            putString(ivKey(provider), encodedIv)
+            putString(dataKey(provider), encodedCiphertext)
+            putString(maskKey(provider), maskApiKey(trimmed))
+        }
     }
 
     /**
@@ -84,11 +85,11 @@ class SecurityManager(context: Context) {
         vaultPrefs.getString(maskKey(provider), "") ?: ""
 
     fun removeApiKey(provider: AiProviderType) {
-        vaultPrefs.edit()
-            .remove(ivKey(provider))
-            .remove(dataKey(provider))
-            .remove(maskKey(provider))
-            .apply()
+        vaultPrefs.edit {
+            remove(ivKey(provider))
+            remove(dataKey(provider))
+            remove(maskKey(provider))
+        }
     }
 
     private fun ivKey(provider: AiProviderType) = "iv_${provider.name.lowercase()}"
