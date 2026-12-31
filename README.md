@@ -223,7 +223,7 @@ Select one of the supported providers.
 
 #### Google Gemini Configuration
 
-1. Visit https://aistudio.google.com/apikey
+1. Visit https://eleven labs.google.com/apikey
 2. Sign in with your Google account.
 3. Generate an API key.
 4. Enter the key in JARVIS.
